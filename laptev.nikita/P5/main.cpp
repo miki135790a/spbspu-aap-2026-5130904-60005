@@ -1,4 +1,3 @@
-
 #include <iostream>
 #include <cmath>
 #include <algorithm>
@@ -191,18 +190,18 @@ void printShapesInfo(Shape* const* shapes, const std::string* names, std::size_t
 
     total_area += area;
 
-    std::cout << "Фигура: " << names[i] << '\n'
-              << "  Площадь: " << area << '\n'
-              << "  Ограничивающий прямоугольник: ширина=" << frame.width << ", высота=" << frame.height << ", центр=("
+    std::cout << "Shape: " << names[i] << '\n'
+              << "  Area: " << area << '\n'
+              << "  Bounding rectangle: width=" << frame.width << ", height=" << frame.height << ", center=("
               << frame.pos.x << ", " << frame.pos.y << ")\n";
   }
 
   rectangle_t total_frame = getTotalFrameRect(shapes, count);
 
   std::cout << "--------------------------------------------------\n"
-            << "Суммарная площадь всех фигур: " << total_area << '\n'
-            << "Общий ограничивающий прямоугольник: ширина=" << total_frame.width << ", высота=" << total_frame.height
-            << ", центр=(" << total_frame.pos.x << ", " << total_frame.pos.y << ")\n\n";
+            << "Total area of all shapes: " << total_area << '\n'
+            << "Overall bounding rectangle: width=" << total_frame.width << ", height=" << total_frame.height
+            << ", center=(" << total_frame.pos.x << ", " << total_frame.pos.y << ")\n\n";
 }
 
 void scaleShapeRelativeToPoint(Shape* shape, const point_t& center, double k)
@@ -218,35 +217,35 @@ void scaleShapeRelativeToPoint(Shape* shape, const point_t& center, double k)
 
 bool inputScalingParameters(point_t& scale_point, double& k)
 {
-  std::cout << "Введите координаты точки (x y), "
-            << "относительно которой будет масштабирование: ";
+  std::cout << "Enter point coordinates (x y), "
+            << "relative to which scaling will be performed: ";
 
   if (!(std::cin >> scale_point.x >> scale_point.y))
   {
-    std::cerr << "Ошибка ввода координат точки.\n";
+    std::cerr << "Error entering point coordinates.\n";
     return false;
   }
 
   if (!std::isfinite(scale_point.x) || !std::isfinite(scale_point.y))
   {
-    std::cerr << "Ошибка: "
-              << "координаты должны быть конечными числами.\n";
+    std::cerr << "Error: "
+              << "coordinates must be finite numbers.\n";
     return false;
   }
 
-  std::cout << "Введите коэффициент масштабирования: ";
+  std::cout << "Enter scaling factor: ";
 
   if (!(std::cin >> k))
   {
-    std::cerr << "Ошибка ввода "
-              << "коэффициента масштабирования.\n";
+    std::cerr << "Error entering "
+              << "scaling factor.\n";
     return false;
   }
 
   if (!std::isfinite(k) || k <= 0.0)
   {
-    std::cerr << "Ошибка: коэффициент масштабирования "
-              << "должен быть конечным и строго положительным.\n";
+    std::cerr << "Error: scaling factor "
+              << "must be finite and strictly positive.\n";
     return false;
   }
 
@@ -265,7 +264,7 @@ int main()
 
   const std::size_t shapes_count = sizeof(shapes) / sizeof(shapes[0]);
 
-  std::cout << "=== ДО МАСШТАБИРОВАНИЯ ===\n";
+  std::cout << "=== BEFORE SCALING ===\n";
   printShapesInfo(shapes, names, shapes_count);
 
   point_t scale_point;
@@ -281,7 +280,7 @@ int main()
     scaleShapeRelativeToPoint(shapes[i], scale_point, k);
   }
 
-  std::cout << "\n=== ПОСЛЕ МАСШТАБИРОВАНИЯ ===\n";
+  std::cout << "\n=== AFTER SCALING ===\n";
   printShapesInfo(shapes, names, shapes_count);
 
   return 0;
