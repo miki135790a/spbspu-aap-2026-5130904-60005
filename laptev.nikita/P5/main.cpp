@@ -1,23 +1,26 @@
+
 #include <iostream>
 #include <cmath>
 #include <algorithm>
 #include <string>
 #include <cstddef>
 
-namespace
+namespace constants
 {
-  constexpr double kTwo = 2.0;
-  constexpr double kHalf = 0.5;
+  constexpr double half = 0.5;
+  constexpr double two = 2.0;
 
-  constexpr double kRectWidth = 10.0;
-  constexpr double kRectHeight = 5.0;
-  constexpr double kCircleRadius = 2.0;
-  constexpr double kCirclePosX = 5.0;
-  constexpr double kCirclePosY = 5.0;
-  constexpr double kDiamondDiagH = 4.0;
-  constexpr double kDiamondDiagV = 6.0;
-  constexpr double kDiamondPosX = -5.0;
-  constexpr double kDiamondPosY = 2.0;
+  constexpr double rectangle_width = 10.0;
+  constexpr double rectangle_height = 5.0;
+
+  constexpr double circle_radius = 2.0;
+  constexpr double circle_x = 5.0;
+  constexpr double circle_y = 5.0;
+
+  constexpr double diamond_horizontal = 4.0;
+  constexpr double diamond_vertical = 6.0;
+  constexpr double diamond_x = -5.0;
+  constexpr double diamond_y = 2.0;
 }
 
 struct point_t
@@ -106,7 +109,7 @@ public:
 
   rectangle_t getFrameRect() const override
   {
-    return {radius_ * kTwo, radius_ * kTwo, pos_};
+    return {radius_ * constants::two, radius_ * constants::two, pos_};
   }
 
   void move(const point_t& pos) override
@@ -142,7 +145,7 @@ public:
 
   double getArea() const override
   {
-    return kHalf * diag_h_ * diag_v_;
+    return constants::half * diag_h_ * diag_v_;
   }
 
   rectangle_t getFrameRect() const override
@@ -177,22 +180,22 @@ rectangle_t getTotalFrameRect(Shape* const* shapes, std::size_t count)
 
   const rectangle_t first = shapes[0]->getFrameRect();
 
-  double min_x = first.pos.x - first.width / kTwo;
-  double max_x = first.pos.x + first.width / kTwo;
-  double min_y = first.pos.y - first.height / kTwo;
-  double max_y = first.pos.y + first.height / kTwo;
+  double min_x = first.pos.x - first.width * constants::half;
+  double max_x = first.pos.x + first.width * constants::half;
+  double min_y = first.pos.y - first.height * constants::half;
+  double max_y = first.pos.y + first.height * constants::half;
 
   for (std::size_t i = 1; i < count; ++i)
   {
     const rectangle_t rect = shapes[i]->getFrameRect();
 
-    min_x = std::min(min_x, rect.pos.x - rect.width / kTwo);
-    max_x = std::max(max_x, rect.pos.x + rect.width / kTwo);
-    min_y = std::min(min_y, rect.pos.y - rect.height / kTwo);
-    max_y = std::max(max_y, rect.pos.y + rect.height / kTwo);
+    min_x = std::min(min_x, rect.pos.x - rect.width * constants::half);
+    max_x = std::max(max_x, rect.pos.x + rect.width * constants::half);
+    min_y = std::min(min_y, rect.pos.y - rect.height * constants::half);
+    max_y = std::max(max_y, rect.pos.y + rect.height * constants::half);
   }
 
-  return {max_x - min_x, max_y - min_y, {(min_x + max_x) / kTwo, (min_y + max_y) / kTwo}};
+  return {max_x - min_x, max_y - min_y, {(min_x + max_x) * constants::half, (min_y + max_y) * constants::half}};
 }
 
 void printShapesInfo(Shape* const* shapes, const std::string* names, std::size_t count)
@@ -272,9 +275,12 @@ bool inputScalingParameters(point_t& scale_point, double& k)
 
 int main()
 {
-  Rectangle rectangle(kRectWidth, kRectHeight, {0.0, 0.0});
-  Circle circle(kCircleRadius, {kCirclePosX, kCirclePosY});
-  Diamond diamond(kDiamondDiagH, kDiamondDiagV, {kDiamondPosX, kDiamondPosY});
+  Rectangle rectangle(constants::rectangle_width, constants::rectangle_height, {0.0, 0.0});
+
+  Circle circle(constants::circle_radius, {constants::circle_x, constants::circle_y});
+
+  Diamond diamond(
+      constants::diamond_horizontal, constants::diamond_vertical, {constants::diamond_x, constants::diamond_y});
 
   Shape* shapes[] = {&rectangle, &circle, &diamond};
 
