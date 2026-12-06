@@ -4,6 +4,22 @@
 #include <string>
 #include <cstddef>
 
+namespace
+{
+  constexpr double kTwo = 2.0;
+  constexpr double kHalf = 0.5;
+
+  constexpr double kRectWidth = 10.0;
+  constexpr double kRectHeight = 5.0;
+  constexpr double kCircleRadius = 2.0;
+  constexpr double kCirclePosX = 5.0;
+  constexpr double kCirclePosY = 5.0;
+  constexpr double kDiamondDiagH = 4.0;
+  constexpr double kDiamondDiagV = 6.0;
+  constexpr double kDiamondPosX = -5.0;
+  constexpr double kDiamondPosY = 2.0;
+}
+
 struct point_t
 {
   double x;
@@ -90,7 +106,7 @@ public:
 
   rectangle_t getFrameRect() const override
   {
-    return {radius_ * 2.0, radius_ * 2.0, pos_};
+    return {radius_ * kTwo, radius_ * kTwo, pos_};
   }
 
   void move(const point_t& pos) override
@@ -126,7 +142,7 @@ public:
 
   double getArea() const override
   {
-    return 0.5 * diag_h_ * diag_v_;
+    return kHalf * diag_h_ * diag_v_;
   }
 
   rectangle_t getFrameRect() const override
@@ -159,24 +175,24 @@ rectangle_t getTotalFrameRect(Shape* const* shapes, std::size_t count)
     return {0.0, 0.0, {0.0, 0.0}};
   }
 
-  rectangle_t first = shapes[0]->getFrameRect();
+  const rectangle_t first = shapes[0]->getFrameRect();
 
-  double min_x = first.pos.x - first.width / 2.0;
-  double max_x = first.pos.x + first.width / 2.0;
-  double min_y = first.pos.y - first.height / 2.0;
-  double max_y = first.pos.y + first.height / 2.0;
+  double min_x = first.pos.x - first.width / kTwo;
+  double max_x = first.pos.x + first.width / kTwo;
+  double min_y = first.pos.y - first.height / kTwo;
+  double max_y = first.pos.y + first.height / kTwo;
 
   for (std::size_t i = 1; i < count; ++i)
   {
-    rectangle_t rect = shapes[i]->getFrameRect();
+    const rectangle_t rect = shapes[i]->getFrameRect();
 
-    min_x = std::min(min_x, rect.pos.x - rect.width / 2.0);
-    max_x = std::max(max_x, rect.pos.x + rect.width / 2.0);
-    min_y = std::min(min_y, rect.pos.y - rect.height / 2.0);
-    max_y = std::max(max_y, rect.pos.y + rect.height / 2.0);
+    min_x = std::min(min_x, rect.pos.x - rect.width / kTwo);
+    max_x = std::max(max_x, rect.pos.x + rect.width / kTwo);
+    min_y = std::min(min_y, rect.pos.y - rect.height / kTwo);
+    max_y = std::max(max_y, rect.pos.y + rect.height / kTwo);
   }
 
-  return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}};
+  return {max_x - min_x, max_y - min_y, {(min_x + max_x) / kTwo, (min_y + max_y) / kTwo}};
 }
 
 void printShapesInfo(Shape* const* shapes, const std::string* names, std::size_t count)
@@ -185,8 +201,8 @@ void printShapesInfo(Shape* const* shapes, const std::string* names, std::size_t
 
   for (std::size_t i = 0; i < count; ++i)
   {
-    double area = shapes[i]->getArea();
-    rectangle_t frame = shapes[i]->getFrameRect();
+    const double area = shapes[i]->getArea();
+    const rectangle_t frame = shapes[i]->getFrameRect();
 
     total_area += area;
 
@@ -197,7 +213,7 @@ void printShapesInfo(Shape* const* shapes, const std::string* names, std::size_t
               << frame.pos.y << ")\n";
   }
 
-  rectangle_t total_frame = getTotalFrameRect(shapes, count);
+  const rectangle_t total_frame = getTotalFrameRect(shapes, count);
 
   std::cout << "--------------------------------------------------\n"
             << "Total area of all shapes: " << total_area << '\n'
@@ -208,10 +224,10 @@ void printShapesInfo(Shape* const* shapes, const std::string* names, std::size_t
 
 void scaleShapeRelativeToPoint(Shape* shape, const point_t& center, double k)
 {
-  point_t shape_center = shape->getFrameRect().pos;
+  const point_t shape_center = shape->getFrameRect().pos;
 
-  double dx = center.x + k * (shape_center.x - center.x) - shape_center.x;
-  double dy = center.y + k * (shape_center.y - center.y) - shape_center.y;
+  const double dx = center.x + k * (shape_center.x - center.x) - shape_center.x;
+  const double dy = center.y + k * (shape_center.y - center.y) - shape_center.y;
 
   shape->move(dx, dy);
   shape->scale(k);
@@ -256,9 +272,9 @@ bool inputScalingParameters(point_t& scale_point, double& k)
 
 int main()
 {
-  Rectangle rectangle(10.0, 5.0, {0.0, 0.0});
-  Circle circle(2.0, {5.0, 5.0});
-  Diamond diamond(4.0, 6.0, {-5.0, 2.0});
+  Rectangle rectangle(kRectWidth, kRectHeight, {0.0, 0.0});
+  Circle circle(kCircleRadius, {kCirclePosX, kCirclePosY});
+  Diamond diamond(kDiamondDiagH, kDiamondDiagV, {kDiamondPosX, kDiamondPosY});
 
   Shape* shapes[] = {&rectangle, &circle, &diamond};
 
@@ -270,7 +286,7 @@ int main()
   printShapesInfo(shapes, names, shapes_count);
 
   point_t scale_point;
-  double k;
+  double k = 0.0;
 
   if (!inputScalingParameters(scale_point, k))
   {
