@@ -192,16 +192,18 @@ void printShapesInfo(Shape* const* shapes, const std::string* names, std::size_t
 
     std::cout << "Shape: " << names[i] << '\n'
               << "  Area: " << area << '\n'
-              << "  Bounding rectangle: width=" << frame.width << ", height=" << frame.height << ", center=("
-              << frame.pos.x << ", " << frame.pos.y << ")\n";
+              << "  Bounding rectangle: "
+              << "width=" << frame.width << ", height=" << frame.height << ", center=(" << frame.pos.x << ", "
+              << frame.pos.y << ")\n";
   }
 
   rectangle_t total_frame = getTotalFrameRect(shapes, count);
 
   std::cout << "--------------------------------------------------\n"
             << "Total area of all shapes: " << total_area << '\n'
-            << "Overall bounding rectangle: width=" << total_frame.width << ", height=" << total_frame.height
-            << ", center=(" << total_frame.pos.x << ", " << total_frame.pos.y << ")\n\n";
+            << "Overall bounding rectangle: "
+            << "width=" << total_frame.width << ", height=" << total_frame.height << ", center=(" << total_frame.pos.x
+            << ", " << total_frame.pos.y << ")\n\n";
 }
 
 void scaleShapeRelativeToPoint(Shape* shape, const point_t& center, double k)
